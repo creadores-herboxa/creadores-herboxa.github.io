@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a phone-first flyer. Big product colour band, then stacked blocks: datos, beneficios, SÍ / NO, cambia esto, ideas, CTA. */
+/* Layout idea: a phone-first shooting sheet. 5 pasos → guion de ejemplo → dato + para qué → ganchos → cuándo → cambia esto → nunca → checklist → CTA. */
 :root{
   --ink:#14211a;
   --paper:#f6f7f2;
@@ -21,6 +21,7 @@
   --no-soft:#fde9e6;
   --muted:#5b6660;
   --line:#dfe3dc;
+  --gold:#ffd54a;
   --display:"Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
   --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
@@ -28,81 +29,113 @@
 body[data-p="hydration-pro"]{ --accent:#0d6f9c; --accent-soft:#e1f1f8; }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 var(--body)}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.01em}
 
 /* Hero */
-.hero{background:var(--accent);color:#fff;padding:22px 0 26px;transition:background .25s}
+.hero{background:var(--accent);color:#fff;padding:22px 0 30px;transition:background .25s}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
 .time{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;letter-spacing:.02em;text-transform:none;font-weight:500}
 .hero h1{font-size:clamp(34px,9vw,56px);font-weight:800;line-height:1;margin:18px 0 10px}
-.hero p{margin:0;font-size:17px;max-width:34ch;opacity:.95}
+.hero p{margin:0;font-size:17px;max-width:38ch;opacity:.95}
 .tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
 .tab{font:700 15px var(--body);border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:999px;padding:9px 16px;cursor:pointer}
 .tab[aria-selected="true"]{background:#fff;color:var(--accent);border-color:#fff}
-.tab:focus-visible,.copy:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+.tab:focus-visible,.copy:focus-visible,.check input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
 /* Golden rule */
-.rule{margin:-14px 0 0;position:relative;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.rule{margin:-16px 0 0;position:relative;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
 .rule b{font-family:var(--display);font-size:20px;line-height:1.15;display:block}
-.rule span{font-size:14px;opacity:.8}
-.rule .big{font-family:var(--display);font-size:40px;line-height:1;color:#ffd54a;flex:none}
+.rule span{font-size:14px;opacity:.85}
+.rule .big{font-family:var(--display);font-size:38px;line-height:1;color:var(--gold);flex:none}
 
-section{margin-top:30px}
+section{margin-top:32px;scroll-margin-top:12px}
 .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:14px}
+.lead{margin:-6px 0 14px;color:var(--muted);font-size:15px}
 
-/* Datos */
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
-.fact .n{font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
-.fact .t{font-size:14px;margin-top:6px;line-height:1.25}
+/* Copy button (shared) */
+.copy{font:700 13px var(--body);border:1.5px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap;flex:none}
 
-/* Beneficios */
-.bens{display:grid;gap:10px}
-.ben{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:14px 14px 14px 16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
-.ben h3{font-size:19px;font-weight:800;grid-column:1}
-.ben q{grid-column:1;quotes:"«" "»";font-size:15px;color:var(--ink)}
-.copy{grid-column:2;grid-row:1 / span 2;align-self:center;font:700 13px var(--body);border:1.5px solid var(--accent);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
-.how{margin-top:12px;background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15px}
-.how strong{color:var(--accent)}
+/* 5 pasos */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:58px 1fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.steps .num{background:var(--accent);color:#fff;border-radius:12px;display:grid;place-items:center;text-align:center;padding:8px 4px;align-self:start}
+.steps .num b{font:800 24px/1 var(--display)}
+.steps .num small{display:block;font-size:11px;font-weight:700;opacity:.9;margin-top:3px;white-space:nowrap}
+.steps h3{font-size:19px;font-weight:800;line-height:1.15;margin-bottom:6px}
+.steps p{margin:0;font-size:15px;line-height:1.35}
+.steps p + p{margin-top:4px}
+.steps .lbl{font-weight:700;color:var(--accent)}
 
-/* SÍ / NO */
-.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.col{border-radius:18px;padding:16px}
-.col.yes{background:var(--yes-soft)}
-.col.no{background:var(--no-soft)}
-.col h2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.mark{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 24px/1 var(--display)}
-.yes .mark{background:var(--yes)} .no .mark{background:var(--no)}
-.yes h2{color:var(--yes)} .no h2{color:var(--no)}
-.col ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.col li{display:grid;grid-template-columns:20px 1fr;gap:6px;font-size:15px;line-height:1.3}
-.col li::before{font-weight:800}
-.yes li::before{content:"✓";color:var(--yes)}
-.no li::before{content:"✕";color:var(--no)}
+/* Guion de ejemplo */
+.script{background:var(--card);border:2px solid var(--accent);border-radius:18px;overflow:hidden}
+.script-head{background:var(--accent-soft);padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.script-head h3{font-size:21px;font-weight:800;line-height:1.15;color:var(--accent)}
+.script-head p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.beats{list-style:none;margin:0;padding:0}
+.beat{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.beat:first-child{border-top:0}
+.beat .t{font:800 14px/1.1 var(--display);color:var(--accent);padding-top:3px;font-variant-numeric:tabular-nums}
+.beat .say{font-size:17px;font-weight:700;line-height:1.3}
+.beat .say::before{content:"🗣 ";font-weight:400}
+.beat .do{font-size:14px;color:var(--muted);margin-top:5px}
+.beat .do::before{content:"🎬 "}
+.beat .screen{display:inline-block;margin-top:7px;font-size:13px;font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:4px 9px}
+.beat .screen::before{content:"📱 Texto: ";font-weight:500;opacity:.75}
+
+/* Dato + para qué */
+.claims{display:grid;gap:8px}
+.claim{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+.claim .who{font-family:var(--display);font-weight:800;font-size:17px;line-height:1.15}
+.claim .tag{display:inline-block;margin-left:6px;vertical-align:2px;font:700 11px var(--body);letter-spacing:.04em;text-transform:uppercase;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:2px 8px}
+.claim .tag.star{background:var(--gold);color:var(--ink)}
+.claim q{grid-column:1;quotes:"«" "»";font-size:15px;line-height:1.35}
+.claim .copy{grid-column:2;grid-row:1 / span 2}
+.claim.only{border-left-color:var(--muted);background:#fbfbf8}
+.claim.only .note{grid-column:1 / -1;font-size:14px;color:var(--muted)}
+.claim.only .note b{color:var(--ink)}
+.subhead{font:800 15px var(--display);margin:16px 0 8px;color:var(--muted)}
+
+/* Ganchos */
+.hooks{display:grid;gap:8px}
+.hook{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center}
+.hook q{quotes:"«" "»";font-weight:700;font-size:16px;line-height:1.3}
+.hook span{grid-column:1;font-size:14px;color:var(--muted)}
+.hook span::before{content:"🎬 "}
+.hook .copy{grid-column:2;grid-row:1 / span 2}
+.hook.top{border:2px solid var(--gold)}
+
+/* Cuándo */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--accent);color:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:15px}
+.hint{margin-top:10px;font-size:14px;color:var(--muted)}
+.hint strong{color:var(--no)}
 
 /* Swaps */
 .swaps{display:grid;gap:10px}
-.swap{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.swap{display:grid;grid-template-columns:1fr 28px 1.25fr;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 .swap .bad{color:var(--no);text-decoration:line-through;text-decoration-thickness:2px;font-size:15px}
 .swap .arrow{font:800 22px var(--display);color:var(--muted);text-align:center}
 .swap .good{color:var(--yes);font-weight:700;font-size:15px}
 
-/* Ideas */
-.ideas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;counter-reset:i}
-.idea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;counter-increment:i}
-.idea::before{content:counter(i);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:800 15px var(--display);margin-bottom:8px}
-.idea b{display:block;font-size:16px;line-height:1.2}
-.idea span{font-size:14px;color:var(--muted)}
+/* Nunca */
+.no-box{background:var(--no-soft);border-radius:18px;padding:16px}
+.no-box h2{display:flex;align-items:center;gap:10px;color:var(--no);margin-bottom:12px}
+.mark{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--no);font:800 24px/1 var(--display)}
+.no-box ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}
+.no-box li{display:grid;grid-template-columns:18px 1fr;gap:6px;font-size:15px;line-height:1.3}
+.no-box li::before{content:"✕";color:var(--no);font-weight:800}
 
-/* Estructura */
-.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.step{background:var(--accent);color:#fff;border-radius:12px;padding:10px 8px;text-align:center;font-size:13px;line-height:1.2}
-.step b{display:block;font-family:var(--display);font-size:16px;margin-bottom:3px}
-.step:nth-child(2){opacity:.9}.step:nth-child(3){opacity:.8}.step:nth-child(4){opacity:.9}
+/* Checklist */
+.checks{display:grid;gap:8px}
+.check{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:15px;line-height:1.3}
+.check input{width:22px;height:22px;accent-color:var(--yes);flex:none;margin:0}
+.check:has(input:checked){background:var(--yes-soft);border-color:var(--yes)}
+.ready{margin-top:10px;text-align:center;font-weight:700;color:var(--muted);font-size:15px}
+.ready.ok{color:var(--yes)}
 
 /* Footer CTA */
 .cta{margin:34px 0 0;background:#fe2c55;color:#fff;border-radius:20px;padding:22px 18px;text-align:center}
@@ -112,25 +145,27 @@ h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:14px}
 .warn strong{color:var(--no)}
 
 @media (max-width:560px){
-  .facts{grid-template-columns:repeat(2,1fr)}
-  .yn{grid-template-columns:1fr}
-  .flow{grid-template-columns:1fr 1fr}
-  .flow .step:last-child{grid-column:1 / -1}
+  .no-box ul{grid-template-columns:1fr}
   .swap{grid-template-columns:1fr;gap:2px}
   .swap .arrow{display:none}
   .swap .good::before{content:"→ ";color:var(--muted)}
+  .beat{grid-template-columns:1fr;gap:4px}
+  .script-head{flex-direction:column;align-items:flex-start}
 }
-@media (max-width:380px){ .ideas{grid-template-columns:1fr} }
-@media (prefers-reduced-motion:reduce){ .hero{transition:none} }
+@media (max-width:400px){
+  .claim,.hook{grid-template-columns:1fr}
+  .claim .copy,.hook .copy{grid-column:1;grid-row:auto;justify-self:start;margin-top:4px}
+}
+@media (prefers-reduced-motion:reduce){ .hero{transition:none} html{scroll-behavior:auto} }
 </style>
 </head>
 <body data-p="super-greens">
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><span>Herboxa × TikTok Shop</span><span class="time">⏱ 30 s de lectura</span></div>
+    <div class="brand"><span>Herboxa × TikTok Shop</span><span class="time">🎬 Guion listo para grabar</span></div>
     <h1 id="pname">Super Greens</h1>
-    <p id="ptag">Guía rápida para tu vídeo: qué decir, qué no y cómo grabarlo.</p>
+    <p id="ptag"></p>
     <div class="tabs" role="tablist" aria-label="Producto">
       <button class="tab" role="tab" id="tab-super-greens" data-p="super-greens" aria-selected="true">Super Greens</button>
       <button class="tab" role="tab" id="tab-hydration-pro" data-p="hydration-pro" aria-selected="false">Hydration Pro</button>
@@ -140,32 +175,49 @@ h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:14px}
 
 <main class="wrap">
   <div class="rule">
-    <div class="big">1</div>
-    <div><b>Habla de ti y del producto. Nunca de curar, adelgazar o arreglar nada.</b><span>Si sale algo en rojo, TikTok retira el vídeo y pierdes la comisión.</span></div>
+    <div class="big">→</div>
+    <div><b>Cada dato, con su para qué.</b><span>Dato + «contribuye a…» palabra por palabra. Si un dato no tiene para qué en esta guía, di solo el dato.</span></div>
   </div>
 
   <section>
-    <div class="kicker">Datos que puedes poner en pantalla</div>
-    <h2>Lo que lleva</h2>
-    <div class="facts" id="facts"></div>
+    <div class="kicker">Paso a paso</div>
+    <h2>Tu vídeo en 5 pasos</h2>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="ejemplo">
+    <div class="kicker">Ejemplo real</div>
+    <h2>Cópialo y grábalo tal cual</h2>
+    <div class="script">
+      <div class="script-head">
+        <div><h3 id="ex-title"></h3><p id="ex-sub"></p></div>
+        <button class="copy" type="button" id="copy-script">Copiar guion</button>
+      </div>
+      <ol class="beats" id="beats"></ol>
+    </div>
+  </section>
+
+  <section id="ganchos">
+    <div class="kicker">Paso 1</div>
+    <h2>Elige tu gancho</h2>
+    <p class="lead">Dilo mientras abres el producto. Que algo pase en cámara desde el segundo 0.</p>
+    <div class="hooks" id="hooks"></div>
+  </section>
+
+  <section id="para-que">
+    <div class="kicker">Paso 3</div>
+    <h2>Lo que lleva y para qué</h2>
+    <p class="lead">Elige 2. Dilas tal cual: si cambias las palabras, deja de ser legal.</p>
+    <div class="claims" id="claims"></div>
+    <div class="subhead">Solo el dato (sin «para qué»)</div>
+    <div class="claims" id="facts"></div>
   </section>
 
   <section>
-    <div class="kicker">Beneficios</div>
-    <h2>Dilo así, palabra por palabra</h2>
-    <div class="bens" id="bens"></div>
-    <div class="how"><strong>La fórmula:</strong> nutriente + «contribuye a» + beneficio. Si cambias las palabras, deja de ser legal.</div>
-  </section>
-
-  <section class="yn">
-    <div class="col yes">
-      <h2><span class="mark" aria-hidden="true">✓</span>Sí</h2>
-      <ul id="yes"></ul>
-    </div>
-    <div class="col no">
-      <h2><span class="mark" aria-hidden="true">✕</span>Nunca</h2>
-      <ul id="no"></ul>
-    </div>
+    <div class="kicker">Paso 4</div>
+    <h2>Cuándo lo tomas</h2>
+    <div class="chips" id="when"></div>
+    <p class="hint" id="when-hint"></p>
   </section>
 
   <section>
@@ -174,22 +226,16 @@ h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:14px}
     <div class="swaps" id="swaps"></div>
   </section>
 
-  <section>
-    <div class="kicker">Formatos que funcionan</div>
-    <h2>Ideas de vídeo</h2>
-    <div class="ideas" id="ideas"></div>
+  <section class="no-box">
+    <h2><span class="mark" aria-hidden="true">✕</span>Nunca</h2>
+    <ul id="no"></ul>
   </section>
 
   <section>
-    <div class="kicker">Tu vídeo en 20–40 segundos</div>
-    <h2>Estructura</h2>
-    <div class="flow">
-      <div class="step"><b>0–2 s</b>Algo pasando en cámara</div>
-      <div class="step"><b>Acción</b>Preparar o probar</div>
-      <div class="step"><b>1 dato</b>En texto en pantalla</div>
-      <div class="step"><b>Reacción</b>Tu cara al probarlo</div>
-      <div class="step"><b>CTA</b>Carrito naranja</div>
-    </div>
+    <div class="kicker">Antes de publicar</div>
+    <h2>Revisa tu vídeo</h2>
+    <div class="checks" id="checks"></div>
+    <p class="ready" id="ready" aria-live="polite"></p>
   </section>
 
   <div class="cta">
@@ -203,78 +249,125 @@ h2{font-size:26px;font-weight:800;line-height:1.1;margin-bottom:14px}
 const DATA = {
   "super-greens": {
     name: "Super Greens",
-    tag: "Guía rápida para tu vídeo: qué decir, qué no y cómo grabarlo.",
+    tag: "Abres el bote, echas la cucharada, cuentas lo que lleva y para qué, dices cuándo te lo tomas y carrito naranja.",
+    steps: [
+      ["0–2 s", "El gancho", "Abre el bote mirando a cámara.", "Tu gancho (elige uno abajo)."],
+      ["2–6 s", "La cucharada", "Echa una cucharada en agua fría y agita.", "«Una cucharada: más de 30 superfoods y 22 vitaminas y minerales.»"],
+      ["6–17 s", "Lo que lleva y para qué", "Enseña el bote mientras hablas.", "2 frases de «Lo que lleva y para qué», palabra por palabra."],
+      ["17–24 s", "Cuándo lo tomas", "Primer trago y tu cara al probarlo.", "«Me lo tomo cada mañana antes de salir.» + tu sabor favorito."],
+      ["24–28 s", "El cierre", "Bote a cámara.", "«Carrito naranja, elige tu sabor.»"]
+    ],
+    example: {
+      title: "«Verse bien empieza por dentro»",
+      sub: "Gancho de verte bien + lo verde que sumas a tu mañana · 30 s",
+      beats: [
+        ["0–2 s", "Abres el bote mirando a cámara, ya lista/o para salir.", "Verse bien empieza por dentro. Te enseño lo que tomo cada mañana.", "Verse bien empieza por dentro 💚"],
+        ["2–7 s", "Echas una cucharada en agua fría y agitas.", "Una cucharada: más de 30 superfoods y 22 vitaminas y minerales.", "30+ superfoods · 22 vitaminas y minerales"],
+        ["7–17 s", "Enseñas el bote a cámara mientras hablas.", "Lleva biotina, que contribuye al mantenimiento de la piel y el cabello en condiciones normales. Y vitaminas B2, B6 y B12, que contribuyen a disminuir el cansancio y la fatiga.", "Biotina · B2 · B6 · B12"],
+        ["17–24 s", "Das el primer trago y reaccionas.", "Me lo tomo cada mañana antes de salir. No sustituye a comer verdura: lo sumo. Y el de melocotón es mi favorito.", "Mi momento verde de cada mañana"],
+        ["24–28 s", "Enseñas el bote a cámara.", "Carrito naranja, elige tu sabor.", "🛒 Carrito naranja"]
+      ]
+    },
+    claims: [
+      ["Biotina", "Verte bien", true, "La biotina contribuye al mantenimiento de la piel y el cabello en condiciones normales."],
+      ["Vitamina B2", "Verte bien", true, "La vitamina B2 contribuye al mantenimiento de la piel en condiciones normales."],
+      ["Vitaminas B2, B6, B12 y folato", "Cansancio", false, "Las vitaminas B2, B6, B12 y el folato contribuyen a disminuir el cansancio y la fatiga."],
+      ["Vitaminas B1, B2, B6, B12 y biotina", "Energía", false, "Las vitaminas B1, B2, B6, B12 y la biotina contribuyen al metabolismo energético normal."],
+      ["Vitaminas D, B6, B12 y folato", "Sistema inmunitario", false, "Las vitaminas D, B6, B12 y el folato contribuyen al funcionamiento normal del sistema inmunitario."],
+      ["Vitaminas B2 y E", "Células", false, "Las vitaminas B2 y E contribuyen a la protección de las células frente al daño oxidativo."],
+      ["Vitaminas D y K", "Huesos", false, "Las vitaminas D y K contribuyen al mantenimiento de los huesos en condiciones normales."]
+    ],
     facts: [
-      ["30+","superfoods"],["22","vitaminas y minerales"],["3,5 g","de fibra por ración"],
-      ["5","microorganismos vivos"],["5","enzimas digestivas"],["0","azúcar añadido"]
+      ["30+ superfoods", "Di: <b>«Más de 30 superfoods en una cucharada.»</b> Nunca que equivale a tus raciones de verdura."],
+      ["22 vitaminas y minerales", "Solo el número. Para el «para qué», usa las vitaminas de arriba."],
+      ["5 microorganismos vivos", "Solo el dato. Nada de digestión, intestino ni «probióticos»."],
+      ["5 enzimas digestivas", "Solo el dato. Nada de hinchazón ni «mejora la digestión»."],
+      ["3,5 g de fibra por ración", "Solo el dato."],
+      ["Sin azúcar añadido", "Solo el dato."]
     ],
-    bens: [
-      ["Energía","Las vitaminas B1, B2, B6, B12 y la biotina contribuyen al metabolismo energético normal."],
-      ["Cansancio","Las vitaminas B2, B6, B12 y el folato contribuyen a disminuir el cansancio y la fatiga."],
-      ["Defensas","Las vitaminas B6, B12, D y el folato contribuyen al funcionamiento normal del sistema inmunitario."],
-      ["Piel y pelo","La biotina contribuye al mantenimiento de la piel y el cabello en condiciones normales."],
-      ["Huesos","Las vitaminas D y K contribuyen al mantenimiento de los huesos en condiciones normales."]
+    hooks: [
+      ["Verse bien empieza por dentro. Te enseño lo que tomo cada mañana.", "Abres el bote ya arreglada/o para salir", true],
+      ["Más de 30 superfoods en una cucharada.", "Mesa con fruta y verdura; abres el bote en medio"],
+      ["Lo verde que sumo a mi mañana sin cocinar.", "Abres el bote en la cocina, con el café al lado"],
+      ["Cambié el refresco de las 5 por esto.", "Apartas el refresco y abres el bote"],
+      ["Mi pareja prueba esto por primera vez.", "Abres el bote delante de él o ella"]
     ],
-    yes: [
-      "Grabarlo en acción desde el segundo 0",
-      "Tu experiencia: el sabor, tu rutina, cuándo lo tomas",
-      "Los datos de arriba en texto en pantalla",
-      "Los 6 sabores y cuál te gusta más",
-      "«Microorganismos vivos»",
-      "Día 1 vs día 30 de constancia (el bote, el calendario)"
+    when: ["Cada mañana antes de salir", "Con el desayuno", "A media tarde, en vez del refresco", "En mi botella de la oficina"],
+    whenHint: "Di el momento, no el efecto: <strong>nada de «en ayunas para absorberlo mejor»</strong> ni «para deshincharme».",
+    swaps: [
+      ["Te mete las verduras del día", "Más de 30 superfoods en una cucharada. Lo sumo a mi día."],
+      ["Te deja la cara sana, con glow", "Verse bien empieza por dentro: la biotina contribuye al mantenimiento de la piel en condiciones normales."],
+      ["Mira qué piel (zoom a la cara)", "Tú hablando a cámara, normal. Sin zoom a la piel ni antes/después."],
+      ["Los probióticos te arreglan la digestión", "Lleva 5 microorganismos vivos y 5 enzimas digestivas. (Solo el dato.)"],
+      ["Energía todo el día", "Las vitaminas B1, B2, B6, B12 y la biotina contribuyen al metabolismo energético normal."],
+      ["Te ayuda a adelgazar", "Me sustituye el refresco de las 5 de la tarde."]
     ],
     no: [
+      "Que te da las verduras del día o sustituye a comer bien",
+      "Glow, colágeno, arrugas, acné, caída del pelo",
+      "Antes/después de cara, cuerpo o báscula",
       "Adelgaza, quema grasa, quita antojos",
-      "Deshincha, gases, arregla el intestino",
-      "Detox, limpia el hígado, elimina toxinas",
-      "«Probióticos» (di microorganismos vivos)",
+      "Deshincha, gases, «arregla el intestino»",
+      "«Probióticos» o para qué sirven los microorganismos",
+      "Detox, limpia, elimina toxinas",
       "Energía instantánea o «sin bajones»",
-      "Concentración, estrés, ansiedad, ánimo",
-      "«Refuerza las defensas», resfriados",
-      "Colágeno, arrugas, acné, caída del pelo",
-      "Sueño, hormonas, enfermedades",
-      "Antes/después de cuerpo, báscula o cintura",
-      "«Si no lo tomas te haces daño»",
-      "«Me lo recomendó mi médico»"
-    ],
-    swaps: [
-      ["Te ayuda a adelgazar","Me sustituye el refresco de las 5 de la tarde"],
-      ["Arregla tu intestino","5 microorganismos vivos y 5 enzimas en una cucharada"],
-      ["Energía todo el día","Las vitaminas B contribuyen al metabolismo energético normal"],
-      ["Refuerza tus defensas","La vitamina D contribuye al funcionamiento normal del sistema inmunitario"],
-      ["Mi antes y después","Día 1 vs día 30: el bote vacío"]
-    ],
-    ideas: [
-      ["30 ingredientes en una cucharada","Mesa llena de fruta y verdura y, al final, la cucharada"],
-      ["Ranking de los 6 sabores","Cata a ciegas y tier list"],
-      ["ASMR del shaker","Polvo, agua, hielo, agitar, primer trago"],
-      ["Mi botella antes vs ahora","Refresco al lado del verde"],
-      ["Mi mañana en 30 s","Café, shaker, outfit"],
-      ["Mi pareja lo prueba","Reacción espontánea al sabor"]
+      "Concentración, estrés, ansiedad, ánimo, sueño",
+      "«Refuerza las defensas», resfriados, hormonas",
+      "Enfermedades o «me lo recomendó mi médico»",
+      "«Si no lo tomas te haces daño»"
     ]
   },
   "hydration-pro": {
     name: "Hydration Pro",
-    tag: "Guía rápida para tu vídeo: qué decir, qué no y cómo grabarlo.",
+    tag: "Sacas el stick, lo echas en el agua, cuentas lo que lleva y para qué, dices cuándo te lo tomas y carrito naranja.",
+    steps: [
+      ["0–2 s", "El gancho", "Saca el stick de tu bolsa: pádel, gym o mochila.", "Tu gancho (elige uno abajo)."],
+      ["2–6 s", "El stick", "Rómpelo, échalo en 200 ml de agua y agita.", "«Un stick, 200 ml de agua y en 10 segundos está listo.»"],
+      ["6–17 s", "Lo que lleva y para qué", "Enseña el stick mientras hablas.", "2 frases de «Lo que lleva y para qué», palabra por palabra."],
+      ["17–24 s", "Cuándo lo tomas", "Primer trago en la pista, el gym o la carrera.", "«Me lo tomo en el descanso del partido.» + tu sabor favorito."],
+      ["24–28 s", "El cierre", "Bolsa de sticks a cámara.", "«Carrito naranja, elige tu sabor.»"]
+    ],
+    example: {
+      title: "«Lo que llevo en la bolsa del pádel»",
+      sub: "Gancho de qué llevo en la bolsa + el stick en acción · 30 s",
+      beats: [
+        ["0–2 s", "Abres la bolsa del pádel y sacas el stick.", "Lo que llevo en la bolsa del pádel que nadie lleva.", "Lo que llevo en la bolsa del pádel 🎾"],
+        ["2–7 s", "Rompes el stick, lo echas en 200 ml de agua y agitas.", "Un stick, 200 ml de agua y en 10 segundos está listo.", "1 stick · 200 ml · 10 s"],
+        ["7–17 s", "Enseñas el stick a cámara mientras hablas.", "Lleva magnesio, que contribuye al equilibrio electrolítico y al funcionamiento normal de los músculos. Y vitaminas C, B6 y B12, que contribuyen a disminuir el cansancio y la fatiga.", "Magnesio · C · B6 · B12"],
+        ["17–24 s", "Das el primer trago en la pista.", "Me lo tomo en el descanso del partido. El de mango es mi favorito.", "Mi botella del pádel"],
+        ["24–28 s", "Enseñas la bolsa de sticks a cámara.", "Carrito naranja, elige tu sabor.", "🛒 Carrito naranja"]
+      ]
+    },
+    claims: [
+      ["Magnesio", "Electrolitos", true, "El magnesio contribuye al equilibrio electrolítico."],
+      ["Magnesio y vitamina D", "Músculos", true, "El magnesio y la vitamina D contribuyen al funcionamiento normal de los músculos."],
+      ["Magnesio y vitaminas C, B3, B5, B6 y B12", "Cansancio", false, "El magnesio y las vitaminas C, B3, B5, B6 y B12 contribuyen a disminuir el cansancio y la fatiga."],
+      ["Magnesio y vitaminas C, B3, B5, B6 y B12", "Energía", false, "El magnesio y las vitaminas C, B3, B5, B6 y B12 contribuyen al metabolismo energético normal."],
+      ["Vitaminas C, D3, B6, B12 y zinc", "Sistema inmunitario", false, "Las vitaminas C, D3, B6, B12 y el zinc contribuyen al funcionamiento normal del sistema inmunitario."],
+      ["Ácido pantoténico (B5)", "Mente", false, "El ácido pantoténico contribuye al rendimiento intelectual normal."]
+    ],
     facts: [
-      ["24","sticks por bolsa"],["200 ml","de agua por stick"],["160 mg","de sodio por stick"],
-      ["3","electrolitos: sodio, potasio y magnesio"],["4","sabores"],["10 s","y está listo"]
+      ["Sodio, potasio y magnesio", "Di: <b>«Lleva 3 electrolitos: sodio, potasio y magnesio.»</b>"],
+      ["160 mg de sodio por stick", "Solo el dato."],
+      ["Potasio", "Di que lo lleva, sin para qué. <b>Nada de músculos.</b>"],
+      ["24 sticks · 4 sabores", "Solo el dato."]
     ],
-    bens: [
-      ["Electrolitos","El magnesio contribuye al equilibrio electrolítico."],
-      ["Músculos","El magnesio y la vitamina D contribuyen al funcionamiento normal de los músculos."],
-      ["Cansancio","El magnesio y las vitaminas C, B3, B5, B6 y B12 contribuyen a disminuir el cansancio y la fatiga."],
-      ["Energía","El magnesio y las vitaminas C, B3, B5, B6 y B12 contribuyen al metabolismo energético normal."],
-      ["Defensas","Las vitaminas C, D3, B6, B12 y el zinc contribuyen al funcionamiento normal del sistema inmunitario."],
-      ["Mente","El ácido pantoténico (B5) contribuye al rendimiento intelectual normal."]
+    hooks: [
+      ["Lo que llevo en la bolsa del pádel que nadie lleva.", "Abres la bolsa y sacas el stick", true],
+      ["Un stick, 200 ml y listo.", "Rompes el stick en primer plano"],
+      ["Esto cabe en el bolsillo y me lo llevo a todas partes.", "Sacas el stick del bolsillo"],
+      ["Mi botella para la San Silvestre.", "Preparas la botella con las zapatillas puestas"],
+      ["Agua sola o agua con esto: que decida mi pareja.", "Dos vasos delante, cata a ciegas"]
     ],
-    yes: [
-      "Grabarlo en movimiento: pádel, running, gym, viaje",
-      "El stick disolviéndose y tu primer trago",
-      "«Lo llevo siempre en la mochila»",
-      "«Me gusta más que beber solo agua»",
-      "Los 4 sabores y cuál te gusta más",
-      "Los datos de arriba en texto en pantalla"
+    when: ["En el descanso del partido", "Al terminar de correr", "En el gym, entre series", "En la mochila, para viajes"],
+    whenHint: "Di el momento, no el efecto: <strong>nada de «para recuperarme»</strong> ni «para rendir más».",
+    swaps: [
+      ["Es sin azúcar", "El de mango es mi favorito."],
+      ["Hidrata 2 veces más que el agua", "Me gusta más que beber solo agua."],
+      ["Adiós a los calambres", "El magnesio contribuye al funcionamiento normal de los músculos."],
+      ["Para recuperarte después de entrenar", "Me lo tomo al terminar de correr."],
+      ["Perfecto para la resaca", "Mi botella del pádel."],
+      ["Me da energía para entrenar más", "El magnesio contribuye a disminuir el cansancio y la fatiga."]
     ],
     no: [
       "Sin azúcar / sin azúcares añadidos",
@@ -289,42 +382,64 @@ const DATA = {
       "Para niños, embarazadas o «para todo el mundo»",
       "Hidrata la piel, glow, colágeno",
       "Comparar con otras marcas"
-    ],
-    swaps: [
-      ["Es sin azúcar","El de mango es mi favorito"],
-      ["Hidrata 2 veces más que el agua","Me gusta más que beber solo agua"],
-      ["Adiós a los calambres","El magnesio contribuye al funcionamiento normal de los músculos"],
-      ["Perfecto para la resaca","Mi botella del pádel"],
-      ["Me da energía para entrenar más","El magnesio contribuye a disminuir el cansancio y la fatiga"]
-    ],
-    ideas: [
-      ["Stick en cámara lenta","Se vierte, se disuelve, primer trago"],
-      ["Lo que llevo en mi bolsa","Pádel, gym o running: el stick, lo último"],
-      ["Ranking de los 4 sabores","A ciegas, después de entrenar"],
-      ["Agua sola vs con stick","Test de sabor con amigos"],
-      ["Mi botella para la San Silvestre","Diario de entrenos"],
-      ["Unboxing de los 24 sticks","«Me dura un mes entero»"]
     ]
   }
 };
 
+const CHECKS = [
+  "Abro el producto en los 2 primeros segundos",
+  "Digo al menos un «contribuye a…» palabra por palabra",
+  "Digo cuándo me lo tomo",
+  "Ninguna frase de la lista roja",
+  "Sin antes/después ni zoom a la piel",
+  "Cierro con «Carrito naranja, elige tu sabor»"
+];
+
 const $ = id => document.getElementById(id);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let current = "super-greens";
 
 function render(key){
-  const d = DATA[key] || DATA["super-greens"];
   key = DATA[key] ? key : "super-greens";
+  current = key;
+  const d = DATA[key];
   document.body.dataset.p = key;
   $("pname").textContent = d.name;
   $("ptag").textContent = d.tag;
   document.title = "Herboxa " + d.name + " · Guía para creadores";
   document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.p === key)));
-  $("facts").innerHTML = d.facts.map(([n,t]) => `<div class="fact"><div class="n">${esc(n)}</div><div class="t">${esc(t)}</div></div>`).join("");
-  $("bens").innerHTML = d.bens.map(([h,q]) => `<div class="ben"><h3>${esc(h)}</h3><q>${esc(q)}</q><button class="copy" type="button" data-q="${esc(q)}">Copiar</button></div>`).join("");
-  $("yes").innerHTML = d.yes.map(x => `<li>${esc(x)}</li>`).join("");
-  $("no").innerHTML = d.no.map(x => `<li>${esc(x)}</li>`).join("");
+
+  $("steps").innerHTML = d.steps.map(([t,h,doIt,say],i) =>
+    `<li><div class="num"><b>${i+1}</b><small>${esc(t)}</small></div><div><h3>${esc(h)}</h3><p><span class="lbl">Haz:</span> ${esc(doIt)}</p><p><span class="lbl">Di:</span> ${esc(say)}</p></div></li>`).join("");
+
+  $("ex-title").textContent = d.example.title;
+  $("ex-sub").textContent = d.example.sub;
+  $("beats").innerHTML = d.example.beats.map(([t,doIt,say,screen]) =>
+    `<li class="beat"><div class="t">${esc(t)}</div><div><div class="say">${esc(say)}</div><div class="do">${esc(doIt)}</div><span class="screen">${esc(screen)}</span></div></li>`).join("");
+
+  $("claims").innerHTML = d.claims.map(([who,tag,star,q]) =>
+    `<div class="claim"><div class="who">${esc(who)}<span class="tag${star?" star":""}">${esc(tag)}</span></div><q>${esc(q)}</q><button class="copy" type="button" data-q="${esc(q)}">Copiar</button></div>`).join("");
+  $("facts").innerHTML = d.facts.map(([who,note]) =>
+    `<div class="claim only"><div class="who">${esc(who)}</div><div class="note">${note}</div></div>`).join("");
+
+  $("hooks").innerHTML = d.hooks.map(([q,act,top]) =>
+    `<div class="hook${top?" top":""}"><q>${esc(q)}</q><span>${esc(act)}${top?" · el del ejemplo":""}</span><button class="copy" type="button" data-q="${esc(q)}">Copiar</button></div>`).join("");
+
+  $("when").innerHTML = d.when.map(w => `<span class="chip">${esc(w)}</span>`).join("");
+  $("when-hint").innerHTML = d.whenHint;
   $("swaps").innerHTML = d.swaps.map(([a,b]) => `<div class="swap"><span class="bad">${esc(a)}</span><span class="arrow" aria-hidden="true">→</span><span class="good">${esc(b)}</span></div>`).join("");
-  $("ideas").innerHTML = d.ideas.map(([b,s]) => `<div class="idea"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  $("no").innerHTML = d.no.map(x => `<li>${esc(x)}</li>`).join("");
+
+  $("checks").innerHTML = CHECKS.map((c,i) => `<label class="check"><input type="checkbox" id="c${i}"><span>${esc(c)}</span></label>`).join("");
+  updateReady();
+}
+
+function updateReady(){
+  const boxes = [...document.querySelectorAll(".check input")];
+  const done = boxes.filter(b => b.checked).length;
+  const r = $("ready");
+  r.textContent = done === boxes.length ? "✅ Listo. ¡Publícalo!" : `${done}/${boxes.length} revisados`;
+  r.classList.toggle("ok", done === boxes.length);
 }
 
 document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
@@ -332,13 +447,23 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   render(t.dataset.p);
 }));
 window.addEventListener("hashchange", () => render(location.hash.slice(1)));
+document.addEventListener("change", e => { if(e.target.closest(".check")) updateReady(); });
 
-document.addEventListener("click", async e => {
+async function copyText(btn, text, label){
+  try { await navigator.clipboard.writeText(text); btn.textContent = "¡Copiado!"; }
+  catch(_) { btn.textContent = "Mantén pulsado el texto"; }
+  setTimeout(() => btn.textContent = label, 1800);
+}
+document.addEventListener("click", e => {
   const b = e.target.closest(".copy");
   if(!b) return;
-  try { await navigator.clipboard.writeText(b.dataset.q); b.textContent = "¡Copiado!"; }
-  catch(_) { b.textContent = "Mantén pulsado el texto"; }
-  setTimeout(() => b.textContent = "Copiar", 1800);
+  if(b.id === "copy-script"){
+    const ex = DATA[current].example;
+    const text = ex.beats.map(([t,doIt,say,screen]) => `[${t}] ${say}\n   (${doIt} · Texto en pantalla: ${screen})`).join("\n");
+    copyText(b, text, "Copiar guion");
+  } else {
+    copyText(b, b.dataset.q, "Copiar");
+  }
 });
 
 render(location.hash.slice(1));
